@@ -15,20 +15,20 @@
       <span class="muted small">guardado neste navegador às <span id="recover-time"></span></span>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary btn-sm" type="button" id="recover-yes">Recuperar</button>
-      <button class="btn btn-ghost btn-sm" type="button" id="recover-no">Descartar</button>
+      <button class="btn btn-primary" type="button" id="recover-yes">Recuperar</button>
+      <button class="btn btn-ghost" type="button" id="recover-no">Descartar</button>
     </div>
   </div>
 
   <div class="topbar">
     <div>
-      <h1 style="font-size:1.25rem"><%= post ? 'Editando post' : 'Novo post' %></h1>
+      <h1 style="font-size:1.4rem"><%= post ? 'Editando texto' : 'Texto novo' %></h1>
       <p class="muted small" style="margin:0">
         <% if (post) { %>
-          Criado em <%= fmt(post.created_at) %> · última alteração <%= fmt(post.updated_at) %>
-          · <span class="tag <%= post.status === 'published' ? 'tag-green' : post.status === 'scheduled' ? 'tag-blue' : 'tag-amber' %>"><%= post.status === 'published' ? 'no ar' : post.status === 'scheduled' ? 'agendado' : 'rascunho' %></span>
+          <span class="tag <%= post.status === 'published' ? 'tag-green' : post.status === 'scheduled' ? 'tag-blue' : 'tag-amber' %>"><%= post.status === 'published' ? 'no ar' : post.status === 'scheduled' ? 'agendado' : 'rascunho' %></span>
+          · última alteração <%= fmt(post.updated_at) %>
         <% } else { %>
-          O texto é guardado automaticamente neste navegador enquanto você escreve.
+          Pode escrever sem medo: o texto fica guardado neste navegador enquanto você digita.
         <% } %>
         <span id="autosave-status" class="muted small"></span>
       </p>
@@ -39,64 +39,89 @@
     <% } %>
     <button class="btn btn-ghost" type="submit" id="btn-previa"
             formaction="/admin/posts/previa" formmethod="post" formtarget="_blank"
-            title="Abre a página como ela ficaria no site, sem salvar nada">👁 Prévia no site</button>
-    <button class="btn btn-primary" type="submit" id="btn-top">Salvar</button>
+            title="Abre a página como ela ficaria no site, sem salvar nada">👁 Ver como fica</button>
   </div>
 
   <div class="editor-grid">
     <!-- ================================================== coluna do texto -->
     <div>
+      <!-- passo 1 -->
       <div class="panel">
+        <div class="step-head"><span class="step-num">1</span><h2>Título</h2></div>
         <input class="title-input" type="text" name="title" id="title" required
-               placeholder="Título do post…" value="<%= post ? post.title : '' %>" autocomplete="off">
+               placeholder="Escreva o título aqui…" value="<%= post ? post.title : '' %>" autocomplete="off">
         <input type="text" name="subtitle" id="subtitle" class="subtitle-input"
-               placeholder="Linha fina: uma frase que diz o que o texto entrega"
+               placeholder="Uma frase abaixo do título (opcional)"
                value="<%= post ? post.subtitle : '' %>" autocomplete="off">
-
         <div class="muted small linha-slug">
-          <span class="campo-slug">Endereço: /blog/<input type="text" name="slug" id="slug"
+          <span class="campo-slug">Endereço na internet: /blog/<input type="text" name="slug" id="slug"
             value="<%= post ? post.slug : '' %>"></span>
           <span id="title-len"></span>
         </div>
       </div>
 
-      <div class="panel" style="margin-top:1.25rem;padding:0;overflow:hidden">
-        <div class="toolbar">
-          <button type="button" data-md="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
-          <button type="button" data-md="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
-          <span class="sep"></span>
-          <button type="button" data-md="h2" title="Subtítulo de seção">H2</button>
-          <button type="button" data-md="h3" title="Subtítulo menor">H3</button>
-          <span class="sep"></span>
-          <button type="button" data-md="link" title="Link (Ctrl+K)">🔗 Link</button>
-          <button type="button" data-md="quote">❝ Citação</button>
-          <button type="button" data-md="list">• Lista</button>
-          <button type="button" data-md="image" title="Foto no meio do texto, com legenda">🖼 Foto</button>
-          <span class="sep"></span>
-          <button type="button" id="toggle-preview">👁 Pré-visualizar</button>
-          <button type="button" id="btn-help" title="Como formatar">? Ajuda</button>
-          <span class="spacer" style="margin-left:auto"></span>
-          <span class="muted small" id="word-count" style="align-self:center;padding-right:.4rem"></span>
+      <!-- passo 2 -->
+      <div class="panel" style="margin-top:1.25rem">
+        <div class="step-head">
+          <span class="step-num">2</span><h2>Texto</h2>
+          <span class="muted small" id="word-count"></span>
         </div>
-        <textarea name="body_md" id="body_md"
-                  placeholder="Escreva aqui. Dois Enter separam parágrafos. ## para subtítulos, **negrito**, [texto](link)…"><%= post ? post.body_md : '' %></textarea>
-        <div class="preview" id="preview" hidden></div>
+        <p class="muted small" style="margin-bottom:.75rem">
+          Escreva como num e-mail. Para dar formato, selecione uma palavra e use os botões.
+        </p>
+        <div style="border:1px solid var(--a-line);border-radius:12px;overflow:hidden">
+          <div class="toolbar" style="border:0;border-bottom:1px solid var(--a-line);border-radius:0">
+            <button type="button" data-md="bold" title="Negrito (Ctrl+B)"><b>B</b> Negrito</button>
+            <button type="button" data-md="italic" title="Itálico (Ctrl+I)"><i>I</i> Itálico</button>
+            <button type="button" data-md="h2" title="Título de uma parte do texto">Subtítulo</button>
+            <button type="button" data-md="link" title="Link (Ctrl+K)">🔗 Link</button>
+            <button type="button" data-md="list">• Lista</button>
+            <button type="button" data-md="quote">❝ Citação</button>
+            <button type="button" data-md="image" title="Foto no meio do texto, com legenda">🖼 Foto no texto</button>
+            <button type="button" id="toggle-preview">👁 Ver como fica</button>
+            <button type="button" id="btn-help" title="Como formatar">? Ajuda</button>
+          </div>
+          <textarea name="body_md" id="body_md" style="border:0;border-radius:0"
+                    placeholder="Comece a escrever aqui. Aperte Enter duas vezes para mudar de parágrafo."><%= post ? post.body_md : '' %></textarea>
+          <div class="preview" id="preview" hidden style="border:0;border-radius:0"></div>
+        </div>
       </div>
 
-      <!-- galeria de fotos do post -->
+      <!-- passo 3 -->
       <div class="panel" style="margin-top:1.25rem">
-        <div class="panel-head">
-          <h3>🖼️ Fotos deste post</h3>
-          <div class="spacer"></div>
+        <div class="step-head"><span class="step-num">3</span><h2>Foto de capa</h2></div>
+        <p class="muted small" style="margin-bottom:1rem">
+          É a foto que aparece no topo do texto e na lista do blog. Pode ser uma já enviada ou uma nova, do computador ou do celular.
+        </p>
+        <div class="cover-box">
+          <div id="cover-preview">
+            <% if (post && post.cover) { %><img src="<%= post.cover %>" alt=""><% } else { %><div class="cover-empty">🖼️</div><% } %>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-lg" type="button" id="btn-pick-cover" style="margin-bottom:1rem">
+              📷 <%= post && post.cover ? 'Trocar a foto de capa' : 'Escolher a foto de capa' %>
+            </button>
+            <input type="hidden" name="cover" id="cover" value="<%= post ? post.cover : '' %>">
+            <div class="field" style="margin-bottom:0">
+              <label for="cover_credit">Quem tirou a foto (crédito)</label>
+              <input id="cover_credit" type="text" name="cover_credit" value="<%= post ? post.cover_credit : '' %>"
+                     placeholder="Ex.: Foto: Maria Cristina">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- passo 4: galeria -->
+      <div class="panel" style="margin-top:1.25rem">
+        <div class="step-head">
+          <span class="step-num">4</span><h2>Mais fotos <span class="muted" style="font-weight:400">(opcional)</span></h2>
           <span class="muted small" id="gallery-count"></span>
         </div>
         <p class="muted small">
-          Além da capa, você pode anexar quantas fotos quiser. Elas aparecem em uma
-          galeria no fim do texto, cada uma com sua legenda e crédito.
+          Fotos extras aparecem numa galeria no fim do texto, cada uma com legenda.
         </p>
-
         <div class="btn-row" style="margin-bottom:1rem">
-          <button class="btn btn-primary btn-sm" type="button" id="btn-add-gallery">＋ Escolher ou enviar fotos</button>
+          <button class="btn btn-ghost" type="button" id="btn-add-gallery">＋ Juntar fotos</button>
         </div>
 
         <div id="gallery-list"></div>
@@ -106,94 +131,27 @@
             <img class="gal-thumb" src="" alt="">
             <div class="gal-fields">
               <input type="hidden" name="gallery_url[]" value="">
-              <input type="text" name="gallery_caption[]" placeholder="Legenda — o que esta foto mostra?">
-              <input type="text" name="gallery_credit[]" placeholder="Crédito da foto (autor, licença)">
+              <input type="text" name="gallery_caption[]" placeholder="Legenda: o que esta foto mostra?">
+              <input type="text" name="gallery_credit[]" placeholder="Quem tirou a foto">
             </div>
             <div class="gal-actions">
               <button type="button" class="btn btn-ghost btn-sm" data-gal="up" title="Subir">↑</button>
               <button type="button" class="btn btn-ghost btn-sm" data-gal="down" title="Descer">↓</button>
-              <button type="button" class="btn btn-danger btn-sm" data-gal="remove" title="Remover">✕</button>
+              <button type="button" class="btn btn-danger btn-sm" data-gal="remove" title="Tirar esta foto">✕</button>
             </div>
           </div>
         </template>
 
-        <div id="gallery-empty" class="empty-state" style="padding:2rem 1rem">
-          <div class="big">📷</div>
-          <p class="small">Nenhuma foto anexada ainda.</p>
+        <div id="gallery-empty" class="empty-state" style="padding:1.25rem 1rem">
+          <p class="small" style="margin:0">Nenhuma foto extra.</p>
         </div>
       </div>
-
-      <!-- fonte externa / comentar uma leitura -->
-      <div class="panel" style="margin-top:1.25rem">
-        <div class="panel-head">
-          <h3>📎 Comentando um material que li</h3>
-        </div>
-        <p class="muted small">
-          Preencha quando o post comentar um artigo, notícia ou estudo. A referência aparece
-          no fim do texto publicado.
-        </p>
-        <div class="cols cols-2">
-          <div class="field">
-            <label for="source_title">Título da fonte</label>
-            <input id="source_title" type="text" name="source_title" value="<%= post ? post.source_title : '' %>">
-          </div>
-          <div class="field">
-            <label for="source_url">Endereço (URL)</label>
-            <input id="source_url" type="url" name="source_url" value="<%= post ? post.source_url : '' %>"
-                   placeholder="https://…">
-          </div>
-        </div>
-        <div class="field">
-          <label for="doi">DOI (se for artigo científico)</label>
-          <input id="doi" type="text" name="doi" value="<%= post ? post.doi : '' %>" placeholder="10.1016/j.toxicon…">
-        </div>
-
-        <div class="<%= aiEnabled ? 'ai-box' : 'panel ai-off' %>" style="margin-top:.5rem">
-          <h3>✨ Gerar um rascunho a partir dessa fonte</h3>
-          <% if (aiEnabled) { %>
-            <div class="field" style="margin-bottom:.6rem">
-              <label for="ai-notes">Suas anotações (o que achou, o que quer destacar)</label>
-              <textarea id="ai-notes" rows="3" placeholder="Ex.: interessante o dado sobre tempo até o atendimento; quero ligar com nosso trabalho no Amazonas."></textarea>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-primary btn-sm" type="button" id="btn-draft">Escrever rascunho</button>
-              <span class="muted small" id="draft-status"></span>
-            </div>
-            <p class="muted small" style="margin:.6rem 0 0">
-              O rascunho é um ponto de partida e substitui o texto atual. Revise sempre —
-              onde faltar informação, o assistente marca <code>[verificar no artigo original]</code>.
-            </p>
-          <% } else { %>
-            <p class="small" style="margin:0">
-              Disponível quando o assistente de IA estiver configurado
-              (variável <code>ANTHROPIC_API_KEY</code>).
-            </p>
-          <% } %>
-        </div>
-      </div>
-
-      <% if (post) { %>
-      <!-- versões anteriores -->
-      <div class="panel" style="margin-top:1.25rem" id="versions-panel">
-        <div class="panel-head">
-          <h3>🕘 Versões anteriores</h3>
-          <div class="spacer"></div>
-          <button class="btn btn-ghost btn-sm" type="button" id="btn-versions">ver versões</button>
-        </div>
-        <p class="muted small">
-          A cada vez que você salva, o texto anterior fica guardado. Dá para voltar a
-          qualquer uma das últimas 20 versões.
-        </p>
-        <div id="versions-list" class="small"></div>
-      </div>
-      <% } %>
     </div>
 
-    <!-- ============================================ coluna do assistente -->
+    <!-- ============================================ coluna de publicar -->
     <div class="side-panel">
-      <!-- publicação -->
-      <div class="panel panel-publish">
-        <h3>Publicação</h3>
+      <div class="panel panel-publish publish-box">
+        <h3>Pronto para publicar?</h3>
 
         <div class="field">
           <label for="person_id">Quem assina este texto</label>
@@ -207,179 +165,198 @@
           </select>
         </div>
 
-        <div class="field">
-          <label>O que fazer ao salvar</label>
-          <div class="status-pills" id="status-pills">
-            <label class="pill">
-              <input type="radio" name="status" value="draft" <%= !post || post.status === 'draft' ? 'checked' : '' %>>
-              <span>📝 Guardar como rascunho</span>
-              <small>Só você vê. Nada vai ao ar.</small>
-            </label>
-            <label class="pill">
-              <input type="radio" name="status" value="published" <%= post && post.status === 'published' ? 'checked' : '' %>>
-              <span>🚀 <%= post && post.status === 'published' ? 'Manter no ar' : 'Publicar agora' %></span>
-              <small>Aparece no site e no RSS na hora.</small>
-            </label>
-            <label class="pill">
-              <input type="radio" name="status" value="scheduled" <%= post && post.status === 'scheduled' ? 'checked' : '' %>>
-              <span>⏰ Agendar</span>
-              <small>Publica sozinho na data abaixo.</small>
-            </label>
+        <!-- as três situações possíveis; os botões abaixo escolhem por você -->
+        <div id="status-pills" hidden>
+          <input type="radio" name="status" value="draft" <%= !post || post.status === 'draft' ? 'checked' : '' %>>
+          <input type="radio" name="status" value="published" <%= post && post.status === 'published' ? 'checked' : '' %>>
+          <input type="radio" name="status" value="scheduled" <%= post && post.status === 'scheduled' ? 'checked' : '' %>>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="button" id="btn-main">🚀 Publicar no site</button>
+        <button class="btn btn-ghost btn-block" type="button" id="btn-guardar">Guardar para terminar depois</button>
+        <p class="publish-note" id="publish-note"></p>
+
+        <details class="agendar-box" id="agendar-box" <%= post && post.status === 'scheduled' ? 'open' : '' %>>
+          <summary>⏰ Quero que saia em outra data</summary>
+          <div class="field" id="date-field">
+            <label for="published_at" id="date-label">Dia e hora para publicar (horário de Brasília)</label>
+            <input id="published_at" type="datetime-local" name="published_at"
+                   value="<%= post && post.published_at ? paraCampoLocal(post.published_at) : '' %>">
+            <div class="hint" id="date-hint">Escolha a data e depois toque no botão verde: o site publica sozinho nessa hora.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- tudo o que não é essencial fica aqui dentro -->
+      <details class="panel panel-mais" id="mais-opcoes">
+        <summary>⚙️ Mais opções<small>assunto, resumo, fonte, análise, assistente</small></summary>
+
+        <div class="sub">
+          <h4>Organização</h4>
+          <div class="field">
+            <label for="category_id">Assunto (categoria)</label>
+            <select name="category_id" id="category_id">
+              <option value="">— sem categoria —</option>
+              <% categories.forEach(c => { %>
+                <option value="<%= c.id %>" <%= post && post.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+            </select>
+            <div class="hint" id="cat-suggest"></div>
+          </div>
+          <div class="field">
+            <label for="tags">Palavras-chave (separadas por vírgula)</label>
+            <input id="tags" type="text" name="tags" value="<%= tagList %>" list="tag-options" autocomplete="off">
+            <datalist id="tag-options">
+              <% allTags.forEach(t => { %><option value="<%= t %>"></option><% }) %>
+            </datalist>
+            <div class="hint">Sugestões: <span id="tag-suggest" class="muted">aparecem conforme você escreve</span></div>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="featured" value="1" <%= post && post.featured ? 'checked' : '' %>>
+            <span>Destacar na página inicial</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="allow_comments" value="1" <%= !post || post.allow_comments ? 'checked' : '' %>>
+            <span>Permitir comentários dos leitores</span>
+          </label>
+        </div>
+
+        <div class="sub">
+          <h4>Resumo e Google <span class="spacer"></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-summary">gerar sozinho</button></h4>
+          <div class="field">
+            <label for="excerpt">Resumo (aparece na lista de textos)</label>
+            <textarea id="excerpt" name="excerpt" rows="3" maxlength="400"><%= post ? post.excerpt : '' %></textarea>
+            <div class="hint"><span id="excerpt-len">0</span>/400 · ideal entre 120 e 240</div>
+          </div>
+          <div class="field">
+            <label for="seo_description">Descrição para o Google</label>
+            <textarea id="seo_description" name="seo_description" rows="2" maxlength="200"><%= post ? post.seo_description : '' %></textarea>
+            <div class="hint"><span id="seo-len">0</span>/155 caracteres</div>
+          </div>
+          <div class="field">
+            <label for="seo_title">Título para o Google (opcional)</label>
+            <input id="seo_title" type="text" name="seo_title" value="<%= post ? post.seo_title : '' %>">
           </div>
         </div>
 
-        <div class="field" id="date-field" <%= post && post.status !== 'draft' ? '' : 'hidden' %>>
-          <label for="published_at" id="date-label">Data e hora de publicação (horário de Brasília)</label>
-          <input id="published_at" type="datetime-local" name="published_at"
-                 value="<%= post && post.published_at ? paraCampoLocal(post.published_at) : '' %>">
-          <div class="hint" id="date-hint">Deixe vazio para usar o momento em que salvar.</div>
+        <div class="sub">
+          <h4>📎 Comentando um artigo ou notícia</h4>
+          <p class="muted small">Preencha se o texto comenta algo que você leu. A referência aparece no fim.</p>
+          <div class="field">
+            <label for="source_title">Título da fonte</label>
+            <input id="source_title" type="text" name="source_title" value="<%= post ? post.source_title : '' %>">
+          </div>
+          <div class="field">
+            <label for="source_url">Endereço (link)</label>
+            <input id="source_url" type="url" name="source_url" value="<%= post ? post.source_url : '' %>" placeholder="https://…">
+          </div>
+          <div class="field">
+            <label for="doi">DOI (se for artigo científico)</label>
+            <input id="doi" type="text" name="doi" value="<%= post ? post.doi : '' %>" placeholder="10.1016/j.toxicon…">
+          </div>
+          <div class="<%= aiEnabled ? 'ai-box' : 'panel ai-off' %>">
+            <h3>✨ Gerar um rascunho a partir dessa fonte</h3>
+            <% if (aiEnabled) { %>
+              <div class="field" style="margin-bottom:.6rem">
+                <label for="ai-notes">Suas anotações</label>
+                <textarea id="ai-notes" rows="3" placeholder="O que achou, o que quer destacar."></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" type="button" id="btn-draft">Escrever rascunho</button>
+                <span class="muted small" id="draft-status"></span>
+              </div>
+              <p class="muted small" style="margin:.6rem 0 0">
+                O rascunho substitui o texto atual. Revise sempre — onde faltar informação, o assistente marca <code>[verificar no artigo original]</code>.
+              </p>
+            <% } else { %>
+              <p class="small" style="margin:0">Disponível quando o assistente de IA estiver configurado.</p>
+            <% } %>
+          </div>
         </div>
 
-        <label class="check">
-          <input type="checkbox" name="featured" value="1" <%= post && post.featured ? 'checked' : '' %>>
-          <span>Destacar na página inicial</span>
-        </label>
-        <label class="check">
-          <input type="checkbox" name="allow_comments" value="1" <%= !post || post.allow_comments ? 'checked' : '' %>>
-          <span>Permitir comentários</span>
-        </label>
-
-        <button class="btn btn-primary" type="submit" id="btn-main" style="width:100%;margin-top:.75rem">Salvar rascunho</button>
-        <p class="muted small" style="margin:.5rem 0 0;text-align:center">Ctrl+S salva · a prévia não salva nada</p>
-      </div>
-
-      <!-- análise automática -->
-      <div class="panel">
-        <div class="panel-head">
-          <h3>🔎 Análise do texto</h3>
-          <div class="spacer"></div>
-          <button class="btn btn-ghost btn-sm" type="button" id="btn-analyze">atualizar</button>
+        <div class="sub">
+          <h4>🔎 Análise do texto <span class="spacer"></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-analyze">atualizar</button></h4>
+          <div class="score-ring">
+            <span class="num" id="score-num"><%= audit ? audit.score : '—' %></span>
+            <div class="score-bar"><i id="score-bar" style="width:<%= audit ? audit.score : 0 %>%"></i></div>
+          </div>
+          <div class="muted small" id="text-stats" style="margin-bottom:.75rem">
+            <% if (audit) { %><%= audit.stats.wordCount %> palavras · <%= audit.stats.readingTime %> min · legibilidade <%= audit.stats.level %><% } %>
+          </div>
+          <div id="audit-list">
+            <% if (audit) { audit.items.forEach(item => { %>
+              <div class="audit-item <%= item.level %>">
+                <span class="dot"></span>
+                <span><%= item.label %><% if (item.hint) { %><span class="hint"><%= item.hint %></span><% } %></span>
+              </div>
+            <% }) } else { %>
+              <p class="muted small">Comece a escrever para ver a análise.</p>
+            <% } %>
+          </div>
         </div>
 
-        <div class="score-ring">
-          <span class="num" id="score-num"><%= audit ? audit.score : '—' %></span>
-          <div class="score-bar"><i id="score-bar" style="width:<%= audit ? audit.score : 0 %>%"></i></div>
+        <div class="sub">
+          <div class="<%= aiEnabled ? 'ai-box' : 'panel ai-off' %>">
+            <h3>✨ Assistente de escrita</h3>
+            <% if (aiEnabled) { %>
+              <p class="small" style="margin:0">Sempre revise antes de publicar.</p>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" type="button" data-ai="revisar">Revisar</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-ai="simplificar">Simplificar</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-ai="encurtar">Encurtar</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-ai="expandir">Desenvolver</button>
+              </div>
+              <div class="btn-row" style="margin-top:.4rem">
+                <button class="btn btn-ghost btn-sm" type="button" id="btn-ai-meta">Resumo, tags e títulos</button>
+              </div>
+              <div class="small" id="ai-status" style="margin-top:.6rem"></div>
+              <div id="ai-titles" style="margin-top:.5rem"></div>
+            <% } else { %>
+              <p class="small" style="margin:0">Desligado. Defina <code>ANTHROPIC_API_KEY</code> no ambiente para ativar.</p>
+            <% } %>
+          </div>
         </div>
 
-        <div class="muted small" id="text-stats" style="margin-bottom:.75rem">
-          <% if (audit) { %>
-            <%= audit.stats.wordCount %> palavras · <%= audit.stats.readingTime %> min ·
-            legibilidade <%= audit.stats.level %>
-          <% } %>
+        <% if (post) { %>
+        <div class="sub" id="versions-panel">
+          <h4>🕘 Versões anteriores <span class="spacer"></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-versions">ver versões</button></h4>
+          <p class="muted small">A cada salvamento, o texto anterior fica guardado. Dá para voltar a qualquer uma das últimas 20 versões.</p>
+          <div id="versions-list" class="small"></div>
         </div>
 
-        <div id="audit-list">
-          <% if (audit) { audit.items.forEach(item => { %>
-            <div class="audit-item <%= item.level %>">
-              <span class="dot"></span>
-              <span><%= item.label %><% if (item.hint) { %><span class="hint"><%= item.hint %></span><% } %></span>
-            </div>
-          <% }) } else { %>
-            <p class="muted small">Comece a escrever para ver a análise.</p>
-          <% } %>
-        </div>
-      </div>
-
-      <!-- resumo e seo -->
-      <div class="panel">
-        <div class="panel-head">
-          <h3>Resumo e busca</h3>
-          <div class="spacer"></div>
-          <button class="btn btn-ghost btn-sm" type="button" id="btn-summary">gerar</button>
-        </div>
-        <div class="field">
-          <label for="excerpt">Resumo (aparece na lista de posts)</label>
-          <textarea id="excerpt" name="excerpt" rows="3" maxlength="400"><%= post ? post.excerpt : '' %></textarea>
-          <div class="hint"><span id="excerpt-len">0</span>/400 · ideal entre 120 e 240</div>
-        </div>
-        <div class="field">
-          <label for="seo_description">Descrição para o Google</label>
-          <textarea id="seo_description" name="seo_description" rows="2" maxlength="200"><%= post ? post.seo_description : '' %></textarea>
-          <div class="hint"><span id="seo-len">0</span>/155 caracteres</div>
-        </div>
-        <div class="field">
-          <label for="seo_title">Título para o Google (opcional)</label>
-          <input id="seo_title" type="text" name="seo_title" value="<%= post ? post.seo_title : '' %>">
-        </div>
-      </div>
-
-      <!-- categoria e tags -->
-      <div class="panel">
-        <h3>Organização</h3>
-        <div class="field">
-          <label for="category_id">Categoria</label>
-          <select name="category_id" id="category_id">
-            <option value="">— sem categoria —</option>
-            <% categories.forEach(c => { %>
-              <option value="<%= c.id %>" <%= post && post.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
-            <% }) %>
-          </select>
-          <div class="hint" id="cat-suggest"></div>
-        </div>
-        <div class="field">
-          <label for="tags">Tags (separadas por vírgula)</label>
-          <input id="tags" type="text" name="tags" value="<%= tagList %>" list="tag-options" autocomplete="off">
-          <datalist id="tag-options">
-            <% allTags.forEach(t => { %><option value="<%= t %>"></option><% }) %>
-          </datalist>
-          <div class="hint">Sugestões: <span id="tag-suggest" class="muted">analise o texto para ver</span></div>
-        </div>
-      </div>
-
-      <!-- capa -->
-      <div class="panel">
-        <h3>Imagem de capa</h3>
-        <div id="cover-preview" style="margin-bottom:.75rem">
-          <% if (post && post.cover) { %><img src="<%= post.cover %>" alt="" style="border-radius:8px"><% } %>
-        </div>
-        <div class="field">
-          <input type="text" name="cover" id="cover" placeholder="/uploads/…"
-                 value="<%= post ? post.cover : '' %>">
-        </div>
-        <div class="field">
-          <label for="cover_credit">Crédito da imagem</label>
-          <input id="cover_credit" type="text" name="cover_credit" value="<%= post ? post.cover_credit : '' %>">
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary btn-sm" type="button" id="btn-pick-cover">Escolher ou enviar</button>
-        </div>
-      </div>
-
-      <!-- assistente de escrita -->
-      <div class="<%= aiEnabled ? 'ai-box' : 'panel ai-off' %>">
-        <h3>✨ Assistente de escrita</h3>
-        <% if (aiEnabled) { %>
-          <p class="small" style="margin:0">Sempre revise antes de publicar.</p>
+        <div class="sub zona-perigo">
+          <h4>Outras ações</h4>
           <div class="btn-row">
-            <button class="btn btn-ghost btn-sm" type="button" data-ai="revisar">Revisar</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-ai="simplificar">Simplificar</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-ai="encurtar">Encurtar</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-ai="expandir">Desenvolver</button>
+            <button class="btn btn-ghost btn-sm" type="submit" form="form-duplicar">Fazer uma cópia</button>
+            <button class="btn btn-danger btn-sm" type="submit" form="form-excluir">Excluir este texto</button>
           </div>
-          <div class="btn-row" style="margin-top:.4rem">
-            <button class="btn btn-ghost btn-sm" type="button" id="btn-ai-meta">Resumo, tags e títulos</button>
-          </div>
-          <div class="small" id="ai-status" style="margin-top:.6rem"></div>
-          <div id="ai-titles" style="margin-top:.5rem"></div>
-        <% } else { %>
-          <p class="small" style="margin:0">
-            Desligado. Defina <code>ANTHROPIC_API_KEY</code> no ambiente para ativar
-            revisão, simplificação e geração de rascunhos.
-          </p>
+        </div>
         <% } %>
-      </div>
+      </details>
     </div>
   </div>
 
-  <!-- barra fixa no rodapé, só no celular: salvar sem precisar rolar -->
+  <!-- barra fixa no rodapé, só no celular: publicar sem precisar rolar -->
   <div class="save-bar">
-    <span class="save-bar-info">
-      <span id="word-count-mobile">0 palavras</span>
-    </span>
-    <button class="btn btn-ghost btn-sm" type="button" id="toggle-preview-mobile">👁 Ver</button>
-    <button class="btn btn-primary" type="submit" id="btn-mobile">Salvar</button>
+    <span class="save-bar-info"><span id="word-count-mobile">0 palavras</span></span>
+    <button class="btn btn-ghost" type="button" id="toggle-preview-mobile">👁 Ver</button>
+    <button class="btn btn-ghost" type="button" id="btn-mobile-guardar">Guardar</button>
+    <button class="btn btn-primary" type="button" id="btn-mobile">Publicar</button>
   </div>
 </form>
+
+<% if (post) { %>
+<form method="post" action="/admin/posts/<%= post.id %>/duplicar" id="form-duplicar" hidden>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+</form>
+<form method="post" action="/admin/posts/<%= post.id %>/excluir" id="form-excluir" hidden
+      data-confirm="Excluir “<%= post.title.replace(/"/g, '&quot;') %>”? Esta ação não pode ser desfeita.">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+</form>
+<% } %>
 
 <!-- fotos já anexadas, lidas pelo JavaScript -->
 <script type="application/json" id="gallery-data"><%- JSON.stringify(gallery) %></script>
@@ -388,16 +365,16 @@
 <dialog id="media-dialog" class="media-dialog">
   <div class="panel" style="border:0;max-height:85vh;overflow:auto">
     <div class="panel-head">
-      <h3 id="media-dialog-title">Escolha uma imagem</h3>
+      <h3 id="media-dialog-title">Escolha uma foto</h3>
       <div class="spacer"></div>
-      <button class="btn btn-ghost btn-sm" type="button" data-close-dialog>fechar</button>
+      <button class="btn btn-ghost" type="button" data-close-dialog>✕ Fechar</button>
     </div>
     <p class="muted small" id="media-dialog-hint"></p>
 
     <label class="upload-zone" id="upload-zone">
       <input type="file" id="upload-input" accept="image/*" multiple hidden>
       <span class="upload-icon">📤</span>
-      <span><b>Enviar do computador ou da câmera</b><br>
+      <span><b>Enviar uma foto nova</b> do computador, do celular ou da câmera<br>
         <span class="muted small">toque aqui, ou arraste as fotos para esta área · até 8 MB cada</span></span>
     </label>
     <div class="small" id="upload-status"></div>
@@ -408,21 +385,22 @@
       <div class="insert-fields">
         <div class="field"><label for="insert-caption">Legenda (aparece sob a foto)</label>
           <input type="text" id="insert-caption" placeholder="O que a foto mostra"></div>
-        <div class="field"><label for="insert-credit">Crédito</label>
+        <div class="field"><label for="insert-credit">Quem tirou a foto</label>
           <input type="text" id="insert-credit" placeholder="Foto: autor, licença"></div>
         <div class="field"><label for="insert-alt">Descrição para quem não enxerga a imagem</label>
           <input type="text" id="insert-alt" placeholder="Ex.: arraia de água doce sobre a areia"></div>
         <div class="btn-row">
-          <button class="btn btn-primary btn-sm" type="button" id="insert-confirm">Inserir no texto</button>
-          <button class="btn btn-ghost btn-sm" type="button" id="insert-cancel">cancelar</button>
+          <button class="btn btn-primary" type="button" id="insert-confirm">Inserir no texto</button>
+          <button class="btn btn-ghost" type="button" id="insert-cancel">Cancelar</button>
         </div>
       </div>
     </div>
 
+    <p class="muted small" style="margin:.5rem 0">Ou toque numa foto já enviada:</p>
     <div class="media-grid" id="media-grid">
       <% media.forEach(m => { %>
         <div class="media-item media-pick" data-src="<%= m.filename %>"
-             data-alt="<%= m.alt %>" data-credit="<%= m.credit || '' %>">
+             data-alt="<%= m.alt %>" data-credit="<%= m.credit || '' %>" tabindex="0" role="button">
           <img src="<%= m.filename %>" alt="<%= m.alt %>" loading="lazy">
           <div class="meta"><%= (m.alt || m.original).slice(0, 40) %></div>
         </div>
@@ -431,7 +409,7 @@
     <% if (!media.length) { %>
       <div class="empty-state" id="media-empty">
         <div class="big">🖼️</div>
-        <p>Nenhuma imagem ainda. Envie a primeira pela área acima.</p>
+        <p>Nenhuma foto ainda. Envie a primeira pela área acima.</p>
       </div>
     <% } %>
   </div>
@@ -441,28 +419,24 @@
 <dialog id="help-dialog" class="media-dialog" style="max-width:640px">
   <div class="panel" style="border:0;max-height:85vh;overflow:auto">
     <div class="panel-head">
-      <h3>Como formatar o texto</h3>
+      <h3>Como dar formato ao texto</h3>
       <div class="spacer"></div>
-      <button class="btn btn-ghost btn-sm" type="button" data-close-dialog>fechar</button>
+      <button class="btn btn-ghost" type="button" data-close-dialog>✕ Fechar</button>
     </div>
-    <p class="muted small">O texto é escrito em Markdown: marcações simples que viram formatação na página.</p>
+    <p class="muted small">O jeito mais fácil: selecione a palavra e toque num botão da barra. Se preferir digitar as marcas:</p>
     <table class="list help-table">
       <tr><td><code>Dois Enter</code></td><td>novo parágrafo</td></tr>
-      <tr><td><code>## Subtítulo</code></td><td>seção do texto (aparece no índice lateral)</td></tr>
-      <tr><td><code>### Menor</code></td><td>subseção</td></tr>
+      <tr><td><code>## Subtítulo</code></td><td>título de uma parte do texto</td></tr>
       <tr><td><code>**negrito**</code></td><td><b>negrito</b></td></tr>
       <tr><td><code>*itálico*</code></td><td><i>itálico</i> — use para nomes científicos: <i>Bothrops atrox</i></td></tr>
       <tr><td><code>[texto](https://…)</code></td><td>link</td></tr>
       <tr><td><code>&gt; frase</code></td><td>citação destacada</td></tr>
       <tr><td><code>- item</code></td><td>lista com marcadores</td></tr>
       <tr><td><code>1. item</code></td><td>lista numerada</td></tr>
-      <tr><td><code>![descrição](/uploads/foto.jpg "Legenda | Crédito")</code></td><td>foto com legenda e crédito — o botão 🖼 Foto monta isso para você</td></tr>
       <tr><td><code>---</code></td><td>linha separadora</td></tr>
     </table>
     <p class="muted small" style="margin-top:.75rem">
-      Aspas retas viram aspas curvas sozinhas, <code>--</code> vira travessão (—) e
-      <code>...</code> vira reticências. Atalhos: <b>Ctrl+B</b> negrito, <b>Ctrl+I</b> itálico,
-      <b>Ctrl+K</b> link, <b>Ctrl+S</b> salvar.
+      Atalhos: <b>Ctrl+B</b> negrito, <b>Ctrl+I</b> itálico, <b>Ctrl+K</b> link, <b>Ctrl+S</b> salvar.
     </p>
   </div>
 </dialog>

@@ -286,57 +286,95 @@
   });
 
   /* ------------------------------------------- fluxo de publicação ------
-     Três escolhas claras em vez de um menu: rascunho, publicar ou agendar.
-     O botão principal diz exatamente o que vai acontecer.                 */
+     Dois botões, sem menu: o verde publica (ou agenda, se houver data
+     escolhida) e o outro guarda como rascunho. Os rádios de situação
+     continuam no formulário, escondidos — os botões marcam o certo.     */
 
   var statusInputs = form.querySelectorAll('input[name=status]');
-  var dateField = $('date-field');
   var dateInput = $('published_at');
-  var dateHint = $('date-hint');
+  var agendarBox = $('agendar-box');
   var estadoOriginal = form.dataset.status || 'draft';
 
   function statusEscolhido() {
     var sel = form.querySelector('input[name=status]:checked');
     return sel ? sel.value : 'draft';
   }
+  function marcarStatus(valor) {
+    statusInputs.forEach(function (r) { r.checked = r.value === valor; });
+  }
+  function agendando() {
+    return agendarBox && agendarBox.open && dateInput.value;
+  }
+  /* o que o botão verde faz agora */
+  function statusPrincipal() { return agendando() ? 'scheduled' : 'published'; }
 
   function atualizarBotoes() {
-    var st = statusEscolhido();
-    var rotulo = 'Salvar rascunho';
-    var classe = 'btn btn-primary';
+    var principal = $('btn-main');
+    var guardar = $('btn-guardar');
+    var nota = $('publish-note');
+    var rotulo, nota1;
 
-    if (st === 'published') {
-      rotulo = estadoOriginal === 'published' ? '✓ Salvar alterações (no ar)' : '🚀 Publicar agora';
-    } else if (st === 'scheduled') {
-      rotulo = '⏰ Agendar publicação';
+    if (agendando()) {
+      rotulo = '⏰ Agendar para essa data';
+      nota1 = 'O texto fica guardado e entra no site sozinho na hora marcada.';
     } else if (estadoOriginal === 'published') {
-      rotulo = 'Tirar do ar e guardar como rascunho';
-      classe = 'btn btn-danger';
+      rotulo = '✓ Salvar alterações no site';
+      nota1 = 'O texto já está no ar. As mudanças aparecem assim que você salvar.';
+    } else {
+      rotulo = '🚀 Publicar no site';
+      nota1 = 'O texto aparece no blog na hora. Dá para corrigir depois.';
     }
+    if (principal) principal.textContent = rotulo;
+    if (nota) nota.textContent = nota1;
 
-    ['btn-main', 'btn-top', 'btn-mobile'].forEach(function (id) {
-      var b = $(id);
-      if (!b) return;
-      b.textContent = id === 'btn-mobile' ? rotulo.replace(/^[^\w✓]+/, '').replace(' publicação', '') : rotulo;
-      if (id === 'btn-main') b.className = classe;
+    if (guardar) {
+      if (estadoOriginal === 'published') {
+        guardar.textContent = 'Tirar do ar (voltar a rascunho)';
+        guardar.className = 'btn btn-danger btn-block';
+      } else {
+        guardar.textContent = 'Guardar para terminar depois';
+        guardar.className = 'btn btn-ghost btn-block';
+      }
+    }
+    var cel = $('btn-mobile');
+    if (cel) cel.textContent = agendando() ? '⏰ Agendar' : estadoOriginal === 'published' ? '✓ Salvar' : '🚀 Publicar';
+  }
+
+  function submeter(st) {
+    if (st === 'scheduled' && !dateInput.value) {
+      agendarBox.open = true;
+      dateInput.focus();
+      dateInput.reportValidity();
+      return;
+    }
+    marcarStatus(st);
+    form.requestSubmit();
+  }
+
+  ['btn-main', 'btn-mobile'].forEach(function (id) {
+    var b = $(id);
+    if (b) b.addEventListener('click', function () { submeter(statusPrincipal()); });
+  });
+  ['btn-guardar', 'btn-mobile-guardar'].forEach(function (id) {
+    var b = $(id);
+    if (b) b.addEventListener('click', function () {
+      if (estadoOriginal === 'published' && !confirm('Tirar este texto do ar? Ele volta a ser rascunho e some do blog até você publicar de novo.')) return;
+      submeter('draft');
     });
+  });
 
-    dateField.hidden = st === 'draft';
-    if (st === 'scheduled') {
-      dateInput.required = true;
-      dateHint.textContent = 'Obrigatória para agendar. O site publica sozinho nessa hora (Brasília).';
-      if (!dateInput.value) {
+  if (agendarBox) {
+    agendarBox.addEventListener('toggle', function () {
+      if (agendarBox.open && !dateInput.value) {
         var d = new Date(Date.now() + 60 * 60000);
         d.setMinutes(0, 0, 0);
         var z = function (n) { return String(n).padStart(2, '0'); };
         dateInput.value = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':00';
       }
-    } else {
-      dateInput.required = false;
-      dateHint.textContent = 'Deixe vazio para usar o momento em que salvar.';
-    }
+      atualizarBotoes();
+    });
+    dateInput.addEventListener('input', atualizarBotoes);
   }
-  statusInputs.forEach(function (r) { r.addEventListener('change', atualizarBotoes); });
   atualizarBotoes();
 
   /* ------------------------------------------------------ barra Markdown */
@@ -398,12 +436,8 @@
   });
 
   function salvar() {
-    if (statusEscolhido() === 'scheduled' && !dateInput.value) {
-      dateInput.focus();
-      dateInput.reportValidity();
-      return;
-    }
-    $('btn-main').click();
+    // Ctrl+S: um texto no ar continua no ar; um rascunho continua rascunho
+    submeter(estadoOriginal === 'published' || agendando() ? statusPrincipal() : 'draft');
   }
 
   /* ------------------------------------------------------ pré-visualização */
@@ -413,7 +447,7 @@
     if (showing) {
       preview.hidden = true;
       body.hidden = false;
-      this.textContent = '👁 Pré-visualizar';
+      this.textContent = '👁 Ver como fica';
     } else {
       post('/admin/api/analisar', payload()).then(function (data) { preview.innerHTML = data.html; });
       preview.hidden = false;
@@ -464,6 +498,7 @@
     lateral.dataset.recolhido = '1';
 
     Array.prototype.forEach.call(lateral.querySelectorAll(':scope > .panel'), function (painel, i) {
+      if (painel.tagName === 'DETAILS') return; // "Mais opções" já abre e fecha sozinho
       var titulo = painel.querySelector('h2, h3');
       if (!titulo) return;
       var detalhes = document.createElement('details');
@@ -488,9 +523,9 @@
   var mediaTarget = 'cover';
 
   var DIALOG_TEXTS = {
-    cover: ['Imagem de capa', 'A capa aparece no topo do post e nos cartões da listagem. Clique numa foto ou envie uma nova.'],
-    gallery: ['Fotos deste post', 'Clique em quantas quiser — cada uma vira uma linha com legenda e crédito.'],
-    body: ['Foto no meio do texto', 'Escolha a foto; depois você escreve a legenda e o crédito, e ela entra onde o cursor está.'],
+    cover: ['Foto de capa', 'Envie uma foto nova ou toque numa já enviada. Ela aparece no topo do texto e na lista do blog.'],
+    gallery: ['Mais fotos para este texto', 'Toque em quantas quiser — cada uma ganha um espaço para legenda.'],
+    body: ['Foto no meio do texto', 'Escolha a foto; depois escreva a legenda, e ela entra onde o cursor está.'],
   };
 
   function openMedia(target) {
@@ -612,8 +647,10 @@
 
   function renderCoverPreview() {
     $('cover-preview').innerHTML = cover.value
-      ? '<img src="' + cover.value.replace(/"/g, '&quot;') + '" alt="" style="border-radius:8px">'
-      : '';
+      ? '<img src="' + cover.value.replace(/"/g, '&quot;') + '" alt="">'
+      : '<div class="cover-empty">🖼️</div>';
+    var b = $('btn-pick-cover');
+    if (b) b.textContent = cover.value ? '📷 Trocar a foto de capa' : '📷 Escolher a foto de capa';
   }
   cover.addEventListener('input', renderCoverPreview);
 

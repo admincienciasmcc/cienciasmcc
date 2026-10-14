@@ -4,8 +4,8 @@
 <div class="topbar">
   <h1>Comentários</h1>
   <div class="spacer"></div>
-  <span class="muted small">
-    A moderação combina uma detecção automática de spam com sua leitura final.
+  <span class="muted">
+    Nada aparece no site sem a sua aprovação.
   </span>
 </div>
 
@@ -53,25 +53,25 @@
       <% if (c.status !== 'approved') { %>
         <form method="post" action="/admin/comentarios/<%= c.id %>/aprovar">
           <input type="hidden" name="_csrf" value="<%= csrf %>">
-          <button class="btn btn-primary btn-sm">✓ Aprovar</button>
+          <button class="btn btn-primary">✓ Aprovar</button>
         </form>
       <% } %>
       <% if (c.status !== 'spam') { %>
         <form method="post" action="/admin/comentarios/<%= c.id %>/spam">
           <input type="hidden" name="_csrf" value="<%= csrf %>">
-          <button class="btn btn-ghost btn-sm">🚫 Spam</button>
+          <button class="btn btn-ghost">🚫 É spam</button>
         </form>
       <% } %>
       <% if (c.status !== 'trash') { %>
         <form method="post" action="/admin/comentarios/<%= c.id %>/lixo">
           <input type="hidden" name="_csrf" value="<%= csrf %>">
-          <button class="btn btn-ghost btn-sm">🗑 Lixeira</button>
+          <button class="btn btn-ghost">🗑 Lixeira</button>
         </form>
       <% } %>
       <form method="post" action="/admin/comentarios/<%= c.id %>/excluir"
             data-confirm="Excluir definitivamente este comentário?">
         <input type="hidden" name="_csrf" value="<%= csrf %>">
-        <button class="btn btn-danger btn-sm">Excluir</button>
+        <button class="btn btn-danger">Excluir</button>
       </form>
       <button class="btn btn-ghost btn-sm" type="button" data-analyze-comment="<%= c.id %>">
         🔎 Analisar<%= aiEnabled ? ' com o assistente' : '' %>
@@ -82,12 +82,12 @@
 
     <% if (!c.by_owner) { %>
       <details style="margin-top:.75rem">
-        <summary class="small muted" style="cursor:pointer">Responder publicamente</summary>
+        <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650">💬 Responder a este comentário</summary>
         <form method="post" action="/admin/comentarios/<%= c.id %>/responder" style="margin-top:.6rem">
           <input type="hidden" name="_csrf" value="<%= csrf %>">
           <textarea name="resposta" rows="3" data-reply-box="<%= c.id %>"
                     placeholder="Sua resposta aparece logo abaixo do comentário, assinada como autora."></textarea>
-          <button class="btn btn-primary btn-sm" style="margin-top:.5rem">Publicar resposta</button>
+          <button class="btn btn-primary" style="margin-top:.5rem">Publicar resposta</button>
         </form>
       </details>
     <% } %>
