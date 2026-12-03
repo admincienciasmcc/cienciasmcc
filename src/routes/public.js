@@ -358,7 +358,7 @@ router.get('/sobre', async (req, res) => {
     })),
   );
 
-  res.render('public/sobre', { title: 'Sobre nós', pessoas });
+  res.render('public/sobre', { title: 'Quem somos', pessoas });
 });
 
 /* ------------------------------------------------ perfil individual --- */

@@ -1,59 +1,153 @@
-<%- include('../partials/head') %>
+<%- include('../partials/head', {
+  title: 'Ciência para quem gosta de perguntar — ' + settings.site_title,
+  metaDescription: 'Carrosséis ilustrados, reportagens e conversas com pesquisadores sobre imunologia, saúde e meio ambiente, com linguagem acessível e referências para quem quiser ir além.',
+}) %>
 <%- include('../partials/header') %>
 
-<section class="hero">
+<%# Textos desta página: "Pagina-inicial-do-projeto (27-11)", enviados pela Maria Cristina, sem reescrita. %>
+<section class="hero is-home">
+  <div class="wrap hero-split">
+    <div>
+      <p class="eyebrow">Sob a Luz da Ciência</p>
+      <h1>Ciência para quem gosta de perguntar</h1>
+      <p class="hero-perguntas">
+        Por que temos febre? Como as vacinas ajudam o corpo a se defender? O que uma peçonha
+        de serpente tem a ver com um medicamento?
+      </p>
+      <p class="hero-lead" style="max-width:60ch">
+        O Sob a Luz da Ciência nasceu da nossa vontade de continuar ensinando e de conversar
+        sobre ciência com pessoas de todas as idades. Partimos de perguntas como essas para
+        explicar conceitos, contar a história das descobertas e mostrar como os pesquisadores
+        chegaram às suas respostas.
+      </p>
+      <p class="hero-lead" style="max-width:60ch">
+        Aqui você encontra carrosséis ilustrados, reportagens e conversas com pesquisadores.
+        Falamos de imunologia, saúde, meio ambiente e outros temas que despertam nossa
+        curiosidade, com linguagem acessível e referências para quem quiser ir além.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/blog">Ler o blog</a>
+        <a class="btn btn-ghost" href="#equipe">Conheça nossa equipe</a>
+      </div>
+    </div>
+    <figure class="hero-figura">
+      <img src="/img/equipe/ilustracao-1080.webp"
+           srcset="/img/equipe/ilustracao-640.webp 640w, /img/equipe/ilustracao-1080.webp 1080w"
+           sizes="(max-width: 900px) min(440px, 92vw), 470px"
+           width="1080" height="1079" fetchpriority="high" decoding="async"
+           alt="Ilustração da equipe do Sob a Luz da Ciência: três integrantes com lanternas acesas numa caverna e, atrás, Pedro com uma câmera.">
+    </figure>
+  </div>
+</section>
+
+<%
+  const porSlug = Object.fromEntries(pessoas.map(p => [p.slug, p]));
+  const equipe = [
+    { slug: 'maria-cristina-dos-santos', nome: 'Maria Cristina dos Santos Sobreira de Sampaio', apelido: 'Cris', iniciais: 'MC', cor: '#14532d',
+      bio: 'Bióloga e Professora Titular aposentada da Universidade Federal do Amazonas (UFAM), onde atuou no ensino, na pesquisa e na extensão em Imunologia básica e aplicada. Idealizou junto com outros docentes e foi coordenadora do Programa de Pós-Graduação em Imunologia Básica e Aplicada da UFAM. Na Extensão elaborou vários projetos como Levantamento de Acidentes Ofídios no interior do Amazonas, Implantação da Coleta Seletiva de Resíduos Sólidos e o MEDensina. Ao longo de sua trajetória na Pesquisa dedicou-se ao estudo de animais peçonhentos, especialmente serpentes, de suas peçonhas e dos antivenenos e espécies vegetais usados no tratamento dos acidentes. No projeto, compartilha essa experiência em textos e carrosséis sobre Imunologia e animais peçonhentos.' },
+    { slug: 'sonia-bonduki', nome: 'Sonia Bonduki', apelido: 'Soninha', iniciais: 'SB', cor: '#0f766e',
+      bio: 'Bióloga e educadora, trabalhou muitos anos na educação básica, com ênfase no ensino de Ciências. Publicou vários livros voltados ao ensino de Ciências. Sua experiência em sala de aula ajuda a equipe a apresentar conceitos científicos com exemplos do cotidiano e a pensar em como explicá-los a leitores de diferentes idades.' },
+    { slug: 'denise-miras', nome: 'Denise do Carmo Mirás', iniciais: 'DM', cor: '#9a3412',
+      bio: 'Jornalista freelancer, trabalhou durante muitos anos no Jornal da Tarde, onde adquiriu ampla experiência na cobertura esportiva. Nos últimos anos, tem produzido matérias sobre ciência e outros temas. No projeto, é responsável pelas reportagens e entrevistas com pesquisadores, que ajudam a mostrar como as pesquisas são feitas e quais perguntas ainda estão em aberto.' },
+    { nome: 'Pedro dos Santos Nascimento', iniciais: 'PN', cor: '#1b2a41',
+      bio: 'Apoia a produção de conteúdo para as redes sociais. Ajuda a equipe a adaptar os textos e as ideias do projeto aos formatos e à linguagem de cada plataforma.' },
+  ];
+%>
+<section class="section" id="equipe">
   <div class="wrap">
-    <p class="eyebrow">Imunologia · Ensino de Ciências · Amazônia</p>
-    <h1 style="max-width:26ch">O que se sustenta, o que é mito e o que ainda está em aberto</h1>
-    <p class="hero-lead" style="max-width:62ch">
-      Muita coisa que se repete sobre ciência não se sustenta. Outra parte é verdade,
-      mas ninguém explicou direito. Somos duas biólogas — uma da pesquisa em Imunologia
-      e animais peçonhentos na Amazônia, outra do ensino de Ciências e da História da
-      Ciência — e uma jornalista, que ajuda a transformar isso em texto que se lê.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/blog">Ler o blog</a>
-      <a class="btn btn-ghost" href="/sobre">Quem somos</a>
+    <div class="equipe-intro">
+      <div>
+        <p class="eyebrow">Quem faz</p>
+        <h2>Conheça nossa equipe</h2>
+        <p>
+          O Sob a Luz da Ciência nasceu de uma amizade que começou no berçário. Cris e Soninha
+          nasceram na mesma maternidade, com três dias de diferença, e anos depois estudaram
+          Biologia juntas. Depois de seguirem caminhos diferentes na educação, as duas
+          encontraram no projeto uma forma de continuar ensinando e de conversar sobre ciência
+          com pessoas de todas as idades. Denise e Pedro se juntaram à equipe, trazendo a
+          experiência do jornalismo e a linguagem das redes sociais.
+        </p>
+      </div>
+      <figure class="equipe-foto">
+        <img src="/img/equipe/foto-equipe-1280.webp"
+             srcset="/img/equipe/foto-equipe-800.webp 800w, /img/equipe/foto-equipe-1280.webp 1280w"
+             sizes="(max-width: 900px) 92vw, 560px" width="1280" height="853" loading="lazy" decoding="async"
+             alt="Três integrantes da equipe, sorridentes, ao ar livre diante de araucárias e flores.">
+      </figure>
+    </div>
+
+    <div class="equipe-grid">
+      <% equipe.forEach(m => { const p = m.slug && porSlug[m.slug]; %>
+        <article class="membro" style="--accent: <%= (p && p.accent) || m.cor %>">
+          <%- include('../partials/pessoa-avatar', { p: p || { short_name: m.nome, initials: m.iniciais, accent: m.cor }, tamanho: 96 }) %>
+          <div>
+            <h3 style="<%= m.apelido ? '' : 'margin-bottom:.7rem' %>"><% if (p) { %><a href="/sobre/<%= p.slug %>"><%= m.nome %></a><% } else { %><%= m.nome %><% } %></h3>
+            <% if (m.apelido) { %><span class="apelido">(<%= m.apelido %>)</span><% } %>
+            <p><%= m.bio %></p>
+            <% if (p) { %>
+              <div class="hero-actions">
+                <a class="btn btn-ghost btn-sm" href="/sobre/<%= p.slug %>">Trajetória</a>
+                <% if (p.posts) { %><a class="btn btn-ghost btn-sm" href="/blog?quem=<%= p.slug %>">Textos (<%= p.posts %>)</a><% } %>
+              </div>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <div style="margin-top:2.5rem">
+      <div class="stat-strip">
+        <div class="stat"><b><%= stats.publications %></b><span>publicações somadas</span></div>
+        <div class="stat"><b><%= stats.years %></b><span>anos de pesquisa</span></div>
+        <div class="stat"><b><%= stats.orientations %></b><span>teses e dissertações orientadas</span></div>
+        <div class="stat"><b><%= stats.posts %></b><span>textos no blog</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section overlap">
-  <div class="wrap duo-grid">
-    <% pessoas.forEach(p => { %>
-      <article class="duo-card" style="--accent: <%= p.accent %>">
-        <a class="duo-portrait" href="/sobre/<%= p.slug %>">
-          <% if (p.portrait) { %>
-            <img src="<%= p.portrait %>" alt="Retrato de <%= p.short_name %>" decoding="async">
-          <% } else { %><span class="portrait-fallback"><%= p.initials %></span><% } %>
-        </a>
-        <div class="duo-body">
-          <h2><a href="/sobre/<%= p.slug %>"><%= p.short_name %></a></h2>
-          <p class="duo-role"><%= p.role %></p>
-          <% if (p.linhas.length) { %>
-            <div class="filters" style="margin:.9rem 0 0">
-              <% p.linhas.slice(0, 3).forEach(l => { %>
-                <span class="chip chip-plain"><%= l.icon %> <%= l.title.length > 34 ? l.title.slice(0, 34).replace(/\s\S*$/, '') + '…' : l.title %></span>
-              <% }) %>
-            </div>
-          <% } %>
-          <div class="hero-actions" style="margin-top:1rem">
-            <a class="btn btn-ghost btn-sm" href="/sobre/<%= p.slug %>">Trajetória</a>
-            <% if (p.posts) { %>
-              <a class="btn btn-ghost btn-sm" href="/blog?quem=<%= p.slug %>">Textos (<%= p.posts %>)</a>
-            <% } %>
-          </div>
-        </div>
-      </article>
-    <% }) %>
-  </div>
+<section class="section" style="background:var(--paper-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="encontrar">
+      <div class="texto">
+        <p class="eyebrow">O projeto</p>
+        <h2>O que você vai encontrar por aqui</h2>
+        <p class="destaque">
+          Como uma peçonha de serpente ajudou a criar um medicamento? Como o sistema imune
+          reconhece aquilo que precisa combater? E como os cientistas chegaram a essas respostas?
+        </p>
+        <p>
+          No Sob a Luz da Ciência, partimos de perguntas como essas para contar histórias de
+          descobertas e mostrar como a pesquisa é feita. Você vai encontrar carrosséis sobre
+          diversos temas de Ciências além de vídeos curtos e reportagens com pesquisadores.
+          Aqui, ainda, iremos compartilhar histórias das pesquisas que fizemos, do trabalho de
+          campo na Amazônia ao laboratório.
+        </p>
+        <p>
+          Queremos conversar com quem tem curiosidade sobre ciência, em qualquer idade. Por
+          isso, explicamos os termos científicos quando aparecem e indicamos as fontes para quem
+          quiser se aprofundar. Quando não soubermos, iremos atrás de pesquisadores que possam
+          responder à pergunta e, com isso, iremos também aprender.
+        </p>
+      </div>
+      <aside class="carrosseis" aria-labelledby="proximos-carrosseis">
+        <h3 id="proximos-carrosseis">Próximos carrosséis</h3>
+        <ol>
+          <li>Quais pesquisadores de Imunologia receberam o prêmio Nobel de medicina?</li>
+          <li>Como ocorre a resposta imune para vírus?</li>
+          <li>Como ocorre a resposta imune para parasitas?</li>
+          <li>Como ocorre a resposta imune para bactérias e fungos?</li>
+          <li>O que é memória imune? Qual a importância?</li>
+        </ol>
+        <% if (settings.instagram_url) { %>
+          <a class="btn btn-ghost btn-sm" style="margin-top:1.25rem" href="<%= settings.instagram_url %>" rel="noopener" target="_blank">Ver os carrosséis no Instagram</a>
+        <% } %>
+      </aside>
+    </div>
 
-  <div class="wrap" style="margin-top:2rem">
-    <div class="stat-strip">
-      <div class="stat"><b><%= stats.publications %></b><span>publicações somadas</span></div>
-      <div class="stat"><b><%= stats.years %></b><span>anos de pesquisa</span></div>
-      <div class="stat"><b><%= stats.orientations %></b><span>teses e dissertações orientadas</span></div>
-      <div class="stat"><b><%= stats.posts %></b><span>textos no blog</span></div>
+    <div class="pergunta-cta">
+      <p>Que pergunta sobre ciência você gostaria de ver respondida aqui?</p>
+      <a class="btn btn-gold" href="/contato">Mandar minha pergunta</a>
     </div>
   </div>
 </section>
@@ -71,7 +165,7 @@
       <% featured.forEach(post => { %>
         <article class="card card-feature <%= post.cover ? 'has-cover' : '' %>">
           <% if (post.cover) { %>
-            <a class="card-cover" href="/blog/<%= post.slug %>"><img src="<%= post.cover %>" alt="" loading="lazy"></a>
+            <a class="card-cover" href="/blog/<%= post.slug %>" tabindex="-1" aria-hidden="true"><%- imagem(post.cover, { sizes: '(max-width: 860px) 92vw, 600px' }) %></a>
           <% } %>
           <div class="card-body">
             <% if (post.category_name) { %>

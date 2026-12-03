@@ -2,15 +2,26 @@
 <%- include('../partials/header') %>
 
 <section class="page-head">
-  <div class="wrap">
-    <p class="eyebrow">Quem somos</p>
-    <h1 style="max-width:20ch">Duas biólogas, dois caminhos, um projeto</h1>
-    <p class="hero-lead" style="max-width:66ch">
-      <strong><%= settings.site_title %></strong> nasceu do encontro de dois percursos. Nós
-      nos formamos em Ciências Biológicas pela Universidade de Santo Amaro, na mesma época,
-      e de lá seguimos por estradas diferentes — uma para o laboratório e para os rios da
-      Amazônia, outra para a sala de aula e para os livros didáticos.
-    </p>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Quem somos</p>
+      <h1 style="max-width:20ch">Conheça nossa equipe</h1>
+      <%# texto da Maria Cristina ("Pagina-inicial-do-projeto (27-11)"), sem reescrita %>
+      <p class="hero-lead" style="max-width:62ch">
+        O Sob a Luz da Ciência nasceu de uma amizade que começou no berçário. Cris e Soninha
+        nasceram na mesma maternidade, com três dias de diferença, e anos depois estudaram
+        Biologia juntas. Depois de seguirem caminhos diferentes na educação, as duas
+        encontraram no projeto uma forma de continuar ensinando e de conversar sobre ciência
+        com pessoas de todas as idades. Denise e Pedro se juntaram à equipe, trazendo a
+        experiência do jornalismo e a linguagem das redes sociais.
+      </p>
+    </div>
+    <figure class="equipe-foto" style="margin:0">
+      <img src="/img/equipe/foto-equipe-1280.webp"
+           srcset="/img/equipe/foto-equipe-800.webp 800w, /img/equipe/foto-equipe-1280.webp 1280w"
+           sizes="(max-width: 900px) 92vw, 470px" width="1280" height="853" fetchpriority="high" decoding="async"
+           alt="Três integrantes da equipe, sorridentes, ao ar livre diante de araucárias e flores.">
+    </figure>
   </div>
 </section>
 
@@ -20,7 +31,7 @@
       <article class="duo-card" style="--accent: <%= p.accent %>">
         <a class="duo-portrait" href="/sobre/<%= p.slug %>">
           <% if (p.portrait) { %>
-            <img src="<%= p.portrait %>" alt="Retrato de <%= p.short_name %>" decoding="async">
+            <%- imagem(p.portrait, { alt: 'Retrato de ' + p.short_name, sizes: '(max-width: 1080px) 240px, 140px' }) %>
           <% } else { %>
             <span class="portrait-fallback"><%= p.initials %></span>
           <% } %>
@@ -58,6 +69,18 @@
         </div>
       </article>
     <% }) %>
+
+    <article class="duo-card" style="--accent: #1b2a41">
+      <div class="duo-portrait"><span class="portrait-fallback">PN</span></div>
+      <div class="duo-body">
+        <h2>Pedro dos Santos Nascimento</h2>
+        <p class="duo-role">Redes sociais e suporte técnico</p>
+        <p class="duo-bio">
+          Apoia a produção de conteúdo para as redes sociais. Ajuda a equipe a adaptar os
+          textos e as ideias do projeto aos formatos e à linguagem de cada plataforma.
+        </p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -122,6 +145,12 @@
           jornalismo, que cobra clareza de nós duas. Os textos do blog nascem desse encontro.
         </p>
         <a class="btn btn-primary" href="/blog">Ler o blog</a>
+        <figure class="equipe-foto" style="margin-top:2rem">
+          <img src="/img/equipe/foto-dupla-1080.webp"
+               srcset="/img/equipe/foto-dupla-640.webp 640w, /img/equipe/foto-dupla-1080.webp 1080w"
+               sizes="(max-width: 720px) 92vw, 540px" width="1080" height="811" loading="lazy" decoding="async"
+               alt="Duas integrantes da equipe numa selfie, sorrindo diante de uma grande escultura de tucano, entre árvores.">
+        </figure>
       </div>
 
       <div class="grid" style="gap:1rem">
