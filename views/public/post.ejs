@@ -4,6 +4,15 @@
   ogImage: post.cover || null,
 }) %>
 <%- include('../partials/header') %>
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: post.title, description: post.seo_description || post.excerpt || undefined,
+  datePublished: post.published_at || undefined, dateModified: post.updated_at || undefined,
+  author: post.pessoa ? { '@type': 'Person', name: post.pessoa.short_name, url: origin + '/sobre/' + post.pessoa.slug } : undefined,
+  image: post.cover ? (post.cover.startsWith('http') ? post.cover : origin + imagemCompartilhar(post.cover)) : undefined,
+  publisher: { '@type': 'Organization', name: settings.site_title, logo: { '@type': 'ImageObject', url: origin + '/img/logo.png' } },
+  mainEntityOfPage: origin + path, inLanguage: 'pt-BR',
+}).replace(/</g, '\\u003c') %></script>
 
 <% if (typeof previa !== 'undefined' && previa) { %>
   <div class="previa-banner" role="status">
@@ -45,7 +54,7 @@
   <% if (post.cover) { %>
     <div class="wrap">
       <figure class="post-cover">
-        <img src="<%= post.cover %>" alt="" fetchpriority="high" decoding="async">
+        <%- imagem(post.cover, { prioridade: true, sizes: '(max-width: 1200px) 94vw, 1160px' }) %>
         <% if (post.cover_credit) { %><figcaption><%= post.cover_credit %></figcaption><% } %>
       </figure>
     </div>
@@ -63,7 +72,7 @@
               <figure>
                 <a href="<%= img.url %>" target="_blank" rel="noopener"
                    aria-label="Abrir imagem em tamanho maior">
-                  <img src="<%= img.url %>" alt="<%= img.caption %>" loading="lazy">
+                  <%- imagem(img.url, { alt: img.caption, sizes: '(max-width: 620px) 92vw, 420px' }) %>
                 </a>
                 <figcaption>
                   <%= img.caption %>

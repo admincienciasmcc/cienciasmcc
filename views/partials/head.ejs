@@ -9,20 +9,33 @@
 <title><%= _titulo %></title>
 <meta name="description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : settings.site_description %>">
 <meta name="author" content="<%= settings.owner_name %>">
+<% const _desc = typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : settings.site_description; %>
+<% const _url = origin + path; %>
+<link rel="canonical" href="<%= _url %>">
 <meta property="og:site_name" content="<%= settings.site_title %>">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="<%= _url %>">
 <meta property="og:title" content="<%= title || settings.site_title %>">
-<meta property="og:description" content="<%= typeof metaDescription !== 'undefined' && metaDescription ? metaDescription : settings.site_description %>">
+<meta property="og:description" content="<%= _desc %>">
 <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
-<%# sem imagem própria, a prévia usa a logo; os buscadores pedem endereço absoluto %>
-<% const _og = (typeof ogImage !== 'undefined' && ogImage) ? ogImage : '/img/logo.png'; %>
+<%# sem imagem própria, a prévia usa a arte padrão (1200×630); os buscadores pedem endereço absoluto.
+    Fotos de /uploads usam a cópia -og.jpg, leve o bastante para o WhatsApp mostrar. %>
+<% const _ogPropria = typeof ogImage !== 'undefined' && ogImage; %>
+<% const _og = _ogPropria ? imagemCompartilhar(ogImage) : '/img/og-padrao.jpg'; %>
 <meta property="og:image" content="<%= _og.startsWith('http') ? _og : origin + _og %>">
+<% if (!_ogPropria) { %>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<% } %>
+<meta property="og:image:alt" content="<%= _ogPropria ? (title || settings.site_title) : 'Logo do Sob a Luz da Ciência: uma lanterna acesa sobre uma folha verde' %>">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= title || settings.site_title %>">
+<meta name="twitter:description" content="<%= _desc %>">
 <link rel="alternate" type="application/rss+xml" title="<%= settings.site_title %>" href="/feed.xml">
 <link rel="preload" href="/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<meta name="theme-color" content="#15603a">
-<meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1c5a37">
+<meta name="theme-color" content="#101814" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/img/icone-32.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png">
 </head>
