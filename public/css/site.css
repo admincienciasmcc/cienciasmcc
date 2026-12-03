@@ -1111,3 +1111,23 @@ picture { display: contents; }
   background: color-mix(in srgb, var(--gold) 14%, var(--card)); border: 1px dashed var(--gold-ink);
   color: var(--ink-2); font-size: 1rem;
 }
+
+/* ------------------------------------------------ destaque MEDensina */
+.medensina-destaque { padding-top: 3rem; padding-bottom: 1rem; }
+.medensina-card {
+  --accent: var(--forest);
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--gold);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 2.25rem 2.5rem;
+}
+.medensina-card h2 { margin: .2rem 0 .8rem; }
+.medensina-lead { font-size: 1.12rem; color: var(--ink); }
+.medensina-card p:not(.eyebrow) { color: var(--ink-2); }
+.medensina-card .hero-actions { margin-top: 1.25rem; }
+.medensina-fatos { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.medensina-fatos li { background: var(--paper-2); border-radius: calc(var(--radius) * .6); padding: .9rem 1.1rem; }
+.medensina-fatos strong { display: block; color: var(--forest); font-size: 1.05rem; }
+.medensina-fatos span { color: var(--ink-3); font-size: .95rem; }
+@media (max-width: 900px) {
+  .medensina-card { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.25rem; gap: 1.5rem; }
+}
