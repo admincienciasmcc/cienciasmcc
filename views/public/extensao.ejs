@@ -23,7 +23,18 @@
             <%= p.period %><% if (p.status) { %> &middot; <%= p.status %><% } %>
           </div>
           <h3><%= p.title %></h3>
-          <% if (p.description) { %><div class="project-desc"><%- p.descriptionHtml %></div><% } %>
+          <% if (/^MEDensina$/i.test(p.title)) { %>
+            <%# texto da Maria Cristina (03/12), sem reescrita %>
+            <p class="small muted" style="margin:.2rem 0 .6rem"><em>MEDensina — Aprender para ensinar, ensinar para prevenir</em></p>
+            <div class="project-desc">
+              <p>O MEDensina nasceu durante uma greve de professores da Universidade Federal do Amazonas (UFAM), em 2001. Naquele período, nós, professoras de Imunologia, orientamos os estudantes de Medicina e Odontologia que cursavam a disciplina de Microbiologia e Imunologia a preparar palestras sobre saúde para alunos de escolas públicas e privadas de Manaus. Os grupos apresentavam primeiro o material para nós e depois iam às escolas conversar com os alunos.</p>
+              <p>Quando a greve terminou, Júlia Beatriz Coelho, na época estudante de Medicina e hoje médica, propôs que a atividade continuasse como projeto de extensão. A partir dessa proposta, desenvolvi o MEDensina, aprovado pela Pró-Reitoria de Extensão da UFAM em agosto de 2001. Júlia foi também a primeira coordenadora discente do projeto.</p>
+            </div>
+            <div class="hero-actions" style="margin:.9rem 0">
+              <a class="btn btn-primary btn-sm" href="/medensina">Ler a história completa</a>
+              <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/projetomedensina/" target="_blank" rel="noopener">@projetomedensina</a>
+            </div>
+          <% } else if (p.description) { %><div class="project-desc"><%- p.descriptionHtml %></div><% } %>
           <div class="tags">
             <% if (p.role) { %><span class="chip chip-plain"><%= p.role %></span><% } %>
             <% if (p.funder) { %><span class="chip chip-plain"><%= p.funder %></span><% } %>

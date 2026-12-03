@@ -496,6 +496,10 @@ router.get('/extensao', async (req, res) => {
   });
 });
 
+router.get('/medensina', (req, res) => {
+  res.render('public/medensina', { title: 'MEDensina — Aprender para ensinar, ensinar para prevenir' });
+});
+
 router.get('/recordacoes', (req, res) => {
   const { ALBUNS, total } = require('../recordacoes');
   res.render('public/recordacoes', {
@@ -619,7 +623,7 @@ ${items}
 
 router.get('/sitemap.xml', async (req, res) => {
   const base = `${req.protocol}://${req.get('host')}`;
-  const urls = ['/', '/blog', '/sobre', '/pesquisa', '/publicacoes', '/orientacoes', '/extensao', '/recordacoes', '/contato']
+  const urls = ['/', '/blog', '/sobre', '/pesquisa', '/publicacoes', '/orientacoes', '/extensao', '/medensina', '/recordacoes', '/contato']
     .concat((await listarPessoas()).map((p) => `/sobre/${p.slug}`));
   const posts = await q.all(`${LIST_SQL} ORDER BY p.published_at DESC`);
   const body = [
