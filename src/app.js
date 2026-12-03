@@ -11,6 +11,7 @@ const cookieParser = require('cookie-parser');
 
 const { q, init, getSettings, reindexPost } = require('./db');
 const { attachUser } = require('./auth');
+const { imagem, imagemCompartilhar } = require('./imagens');
 
 const RAIZ = path.join(__dirname, '..');
 
@@ -29,6 +30,8 @@ function criarApp() {
   app.set('views', path.join(RAIZ, 'views'));
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
+  app.locals.imagem = imagem;
+  app.locals.imagemCompartilhar = imagemCompartilhar;
 
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
   app.use(express.json({ limit: '2mb' }));

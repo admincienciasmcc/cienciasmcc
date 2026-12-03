@@ -31,7 +31,7 @@
 
     <div class="portrait <%= pessoa.portrait ? 'has-photo' : '' %>">
       <% if (pessoa.portrait) { %>
-        <img src="<%= pessoa.portrait %>" alt="Retrato de <%= pessoa.short_name %>">
+        <%- imagem(pessoa.portrait, { alt: 'Retrato de ' + pessoa.short_name, prioridade: true, sizes: '(max-width: 720px) 180px, 320px' }) %>
       <% } else { %><span class="portrait-fallback"><%= pessoa.initials %></span><% } %>
     </div>
   </div>
@@ -297,7 +297,7 @@
       <% outras.forEach(o => { %>
         <article class="duo-card" style="--accent: <%= o.accent %>">
           <a class="duo-portrait" href="/sobre/<%= o.slug %>">
-            <% if (o.portrait) { %><img src="<%= o.portrait %>" alt="Retrato de <%= o.short_name %>">
+            <% if (o.portrait) { %><%- imagem(o.portrait, { alt: 'Retrato de ' + o.short_name, sizes: '160px' }) %>
             <% } else { %><span class="portrait-fallback"><%= o.initials %></span><% } %>
           </a>
           <div class="duo-body">

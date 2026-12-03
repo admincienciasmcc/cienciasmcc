@@ -1,7 +1,7 @@
 <article class="card">
   <% if (post.cover) { %>
-    <a class="card-cover" href="/blog/<%= post.slug %>">
-      <img src="<%= post.cover %>" alt="" loading="lazy">
+    <a class="card-cover" href="/blog/<%= post.slug %>" tabindex="-1" aria-hidden="true">
+      <%- imagem(post.cover, { sizes: '(max-width: 720px) 92vw, (max-width: 980px) 46vw, 370px' }) %>
     </a>
   <% } %>
   <div class="card-body">
