@@ -147,25 +147,6 @@
   </div>
 </section>
 
-<!-- ============================================== gestão e comissões -->
-<% if (gestao.length) { %>
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow">Direção, coordenação, conselhos e comissões</p>
-    <h2 style="margin-bottom:1.5rem">Gestão</h2>
-    <div class="grid grid-2">
-      <% gestao.forEach(g => { %>
-        <div class="project-card">
-          <div class="period"><%= g.period %></div>
-          <h3 style="font-size:1rem"><%= g.title %></h3>
-          <p class="small muted" style="margin:.25rem 0 0"><%= g.org %></p>
-        </div>
-      <% }) %>
-    </div>
-  </div>
-</section>
-<% } %>
-
 <!-- ==================================================== docência ------ -->
 <% if (teaching.length) { %>
 <section class="section" style="background:var(--paper-2);border-block:1px solid var(--line)">
