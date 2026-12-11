@@ -27,9 +27,19 @@
         </a>
 
         <div class="duo-body">
-          <h2><a href="/sobre/<%= p.slug %>"><%= p.short_name %></a></h2>
-          <p class="duo-role"><%= p.role %></p>
-          <p class="duo-bio"><%= p.bio.length > 300 ? p.bio.slice(0, 300).replace(/\s\S*$/, '') + '…' : p.bio %></p>
+          <% if (p.slug === 'maria-cristina-dos-santos') { %>
+            <%# texto "Quem somos" enviado pelo Pedro em 11/12/2026, sem reescrita %>
+            <h2><a href="/sobre/<%= p.slug %>">Professora Doutora Maria Cristina dos-Santos Sobreira de Sampaio</a></h2>
+            <p class="duo-bio">Bióloga, mestre em Bioquímica e Imunologia pela Universidade Federal de Minas Gerais (UFMG) e doutora em Imunologia pela Universidade de São Paulo (USP). Sua formação inclui estágios de pós-doutorado no Instituto Clodomiro Picado, na Costa Rica, e no Instituto Butantan.</p>
+            <p class="duo-bio">Professora titular aposentada da Universidade Federal do Amazonas (UFAM), dedicou 30 anos ao ensino de Imunologia, à pesquisa científica, à formação de pesquisadores e ao desenvolvimento de projetos de extensão universitária.</p>
+            <p class="duo-bio">Sua experiência científica abrange principalmente as áreas de Imunologia, Toxinologia e Psiconeuroimunologia.</p>
+            <p class="duo-bio">No projeto, é responsável pela concepção dos conteúdos, fundamentação bibliográfica, atualização do conhecimento e revisão científica.</p>
+            <% if (p.lattes_url) { %><p class="duo-bio"><a href="<%= p.lattes_url %>" target="_blank" rel="noopener">Currículo acadêmico: Plataforma Lattes – CNPq.</a></p><% } %>
+          <% } else { %>
+            <h2><a href="/sobre/<%= p.slug %>"><%= p.short_name %></a></h2>
+            <p class="duo-role"><%= p.role %></p>
+            <p class="duo-bio"><%= p.bio.length > 300 ? p.bio.slice(0, 300).replace(/\s\S*$/, '') + '…' : p.bio %></p>
+          <% } %>
 
           <% if (p.linhas.length) { %>
             <div class="filters" style="margin:1rem 0">
@@ -63,12 +73,44 @@
       <div class="duo-portrait"><span class="portrait-fallback">PN</span></div>
       <div class="duo-body">
         <h2>Pedro dos Santos Nascimento</h2>
-        <p class="duo-role">Comunicação digital</p>
-        <p class="duo-bio">
-          Profissional com experiência em comunicação digital, redes sociais, desenvolvimento de páginas e apresentação visual de conteúdos. Sua participação no projeto está voltada à estruturação do ambiente digital, à organização visual dos conteúdos e às estratégias de divulgação científica nas diferentes plataformas de comunicação.
-        </p>
+        <p class="duo-bio">Profissional com experiência em comunicação digital, redes sociais, desenvolvimento de páginas e apresentação visual de conteúdos.</p>
+        <p class="duo-bio">Sua participação no projeto está voltada à estruturação do ambiente digital, à organização visual dos conteúdos e às estratégias de divulgação científica nas diferentes plataformas de comunicação.</p>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="section" style="background:var(--paper-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:3rem;align-items:center">
+      <div>
+        <h2>Nosso propósito</h2>
+                <p class="muted">
+          A integração dessas competências permite associar o rigor científico às possibilidades
+          oferecidas pelas tecnologias de comunicação digital.
+        </p>
+        <p class="muted">
+          Nosso compromisso é compartilhar conhecimentos científicos com clareza, precisão, coesão,
+          coerência e concisão, estimulando a curiosidade e o pensamento crítico.
+        </p>
+        <p class="muted">
+          A ciência é um patrimônio da humanidade, e o conhecimento científico deve estar ao alcance
+          de todos.
+        </p>
+        <a class="btn btn-primary" href="/blog">Ler o blog</a>
+      </div>
+      <figure class="equipe-foto">
+        <img src="/img/equipe/quem-somos-cris-pedro-1080.webp"
+             srcset="/img/equipe/quem-somos-cris-pedro-640.webp 640w, /img/equipe/quem-somos-cris-pedro-1080.webp 1080w"
+             sizes="(max-width: 720px) 92vw, 480px" width="1080" height="1190" loading="lazy" decoding="async"
+             alt="Arte Quem Somos com Cristina e Pedro.">
+      </figure>
+    </div>
+    <hr style="margin:2rem 0 1rem;border:0;border-top:1px solid var(--line)">
+    <p class="small muted" style="max-width:72ch">
+      Elaboração textual em colaboração com a inteligência artificial — ChatGPT (OpenAI). Revisão e
+      responsabilidade pelo conteúdo final: equipe do projeto Sob a Luz da Ciência.
+    </p>
   </div>
 </section>
 
@@ -115,39 +157,7 @@
   </div>
 </section>
 
-<section class="section" style="background:var(--paper-2);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="grid grid-2" style="gap:3rem;align-items:center">
-      <div>
-        <p class="eyebrow">Nosso propósito</p>
-        <h2>Rigor científico e comunicação digital</h2>
-        <p class="muted">
-          A integração dessas competências permite associar o rigor científico às possibilidades
-          oferecidas pelas tecnologias de comunicação digital.
-        </p>
-        <p class="muted">
-          Nosso compromisso é compartilhar conhecimentos científicos com clareza, precisão, coesão,
-          coerência e concisão, estimulando a curiosidade e o pensamento crítico.
-        </p>
-        <p class="muted">
-          A ciência é um patrimônio da humanidade, e o conhecimento científico deve estar ao alcance
-          de todos.
-        </p>
-        <a class="btn btn-primary" href="/blog">Ler o blog</a>
-      </div>
-      <figure class="equipe-foto">
-        <img src="/img/equipe/quem-somos-cris-pedro-1080.webp"
-             srcset="/img/equipe/quem-somos-cris-pedro-640.webp 640w, /img/equipe/quem-somos-cris-pedro-1080.webp 1080w"
-             sizes="(max-width: 720px) 92vw, 480px" width="1080" height="1190" loading="lazy" decoding="async"
-             alt="Arte Quem Somos com Cristina e Pedro.">
-      </figure>
-    </div>
-    <p class="small muted" style="margin-top:2rem;max-width:72ch">
-      Elaboração textual em colaboração com a inteligência artificial — ChatGPT (OpenAI). Revisão e
-      responsabilidade pelo conteúdo final: equipe do projeto Sob a Luz da Ciência.
-    </p>
-  </div>
-</section>
+
 
 <section class="section">
   <div class="wrap">
