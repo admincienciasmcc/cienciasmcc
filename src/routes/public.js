@@ -10,6 +10,12 @@ const router = criarRouter();
 
 /* ------------------------------------------------------------- pessoas  */
 
+// Desde 10/12/2026 o projeto é só da Maria Cristina e do Pedro (a Sonia e a Denise saíram).
+// Os dados delas continuam no banco, mas não aparecem no site.
+const FORA_DA_EQUIPE = ['sonia-bonduki', 'denise-miras'];
+const FORA_SQL = FORA_DA_EQUIPE.map((s) => `'${s}'`).join(',');
+const EQUIPE = `person_id IN (SELECT id FROM people WHERE active = 1 AND slug NOT IN (${FORA_SQL}))`;
+
 function parseJson(valor, padrao) {
   try { return JSON.parse(valor || ''); } catch { return padrao; }
 }
@@ -21,11 +27,11 @@ function hidratarPessoa(p) {
 }
 
 async function listarPessoas() {
-  return (await q.all('SELECT * FROM people WHERE active = 1 ORDER BY position, id')).map(hidratarPessoa);
+  return (await q.all(`SELECT * FROM people WHERE active = 1 AND slug NOT IN (${FORA_SQL}) ORDER BY position, id`)).map(hidratarPessoa);
 }
 
 async function acharPessoa(slug) {
-  return hidratarPessoa(await q.get('SELECT * FROM people WHERE slug = ? AND active = 1', slug));
+  return hidratarPessoa(await q.get(`SELECT * FROM people WHERE slug = ? AND active = 1 AND slug NOT IN (${FORA_SQL})`, slug));
 }
 
 /** Resolve ?quem=slug em um filtro de pessoa reutilizável nas listagens. */
@@ -89,13 +95,13 @@ router.get('/', async (req, res) => {
        ORDER BY p.published_at DESC LIMIT 6`,
     ),
   );
-  const lines = await q.all('SELECT * FROM research_lines ORDER BY person_id, position');
+  const lines = await q.all(`SELECT * FROM research_lines WHERE ${EQUIPE} ORDER BY person_id, position`);
   const stats = {
     posts: (await q.get(`SELECT COUNT(*) AS n FROM posts p WHERE ${PUBLISHED}`)).n,
-    publications: (await q.get('SELECT COUNT(*) AS n FROM publications')).n,
+    publications: (await q.get(`SELECT COUNT(*) AS n FROM publications WHERE ${EQUIPE}`)).n,
     years: new Date().getFullYear() - 1986,
     orientations: (await q.get(
-      "SELECT COUNT(*) AS n FROM mentorships WHERE kind IN ('doutorado','mestrado')",
+      `SELECT COUNT(*) AS n FROM mentorships WHERE kind IN ('doutorado','mestrado') AND ${EQUIPE}`,
     )).n,
   };
 
@@ -364,6 +370,8 @@ router.get('/sobre', async (req, res) => {
 /* ------------------------------------------------ perfil individual --- */
 
 router.get('/sobre/:slug', async (req, res, next) => {
+  // perfis de quem saiu do projeto voltam para Quem somos
+  if (FORA_DA_EQUIPE.includes(req.params.slug)) return res.redirect(302, '/sobre');
   const pessoa = await acharPessoa(req.params.slug);
   if (!pessoa) return next();
 
@@ -422,11 +430,11 @@ router.get('/pesquisa', async (req, res) => {
     title: 'Pesquisa',
     filtro: f,
     lines: (await q
-      .all(`SELECT * FROM research_lines WHERE 1=1 ${onde} ORDER BY person_id, position`, ...args))
+      .all(`SELECT * FROM research_lines WHERE ${EQUIPE} ${onde} ORDER BY person_id, position`, ...args))
       .map((l) => ({ ...l, summaryHtml: renderMarkdown(l.summary || '') })),
     projects: (await q
       .all(
-        `SELECT * FROM projects WHERE kind = 'pesquisa' ${onde} ORDER BY person_id, position`,
+        `SELECT * FROM projects WHERE kind = 'pesquisa' AND ${EQUIPE} ${onde} ORDER BY person_id, position`,
         ...args,
       ))
       .map((p) => ({ ...p, descriptionHtml: renderMarkdown(p.description || '') })),
@@ -440,7 +448,7 @@ router.get('/orientacoes', async (req, res) => {
   const f = await filtroPessoa(req);
   const tipo = (req.query.tipo || '').trim();
 
-  let sql = 'SELECT * FROM mentorships WHERE 1=1';
+  let sql = `SELECT * FROM mentorships WHERE ${EQUIPE}`;
   const args = [];
   if (f.id) { sql += ' AND person_id = ?'; args.push(f.id); }
   if (tipo) { sql += ' AND kind = ?'; args.push(tipo); }
@@ -469,7 +477,7 @@ router.get('/orientacoes', async (req, res) => {
       .filter((k) => grupos.has(k))
       .map((k) => ({ kind: k, label: ROTULOS[k], items: grupos.get(k) })),
     contagens: await q.all(
-      `SELECT kind, COUNT(*) AS n FROM mentorships ${f.id ? 'WHERE person_id = ?' : ''} GROUP BY kind`,
+      `SELECT kind, COUNT(*) AS n FROM mentorships WHERE ${EQUIPE} ${f.id ? 'AND person_id = ?' : ''} GROUP BY kind`,
       ...(f.id ? [f.id] : []),
     ),
     rotulos: ROTULOS,
@@ -488,7 +496,7 @@ router.get('/extensao', async (req, res) => {
     filtro: f,
     projects: (await q
       .all(
-        `SELECT * FROM projects WHERE kind NOT IN ('pesquisa','evento') ${onde}
+        `SELECT * FROM projects WHERE kind NOT IN ('pesquisa','evento') AND ${EQUIPE} ${onde}
          ORDER BY person_id, position`,
         ...args,
       ))
@@ -514,7 +522,7 @@ router.get('/publicacoes', async (req, res) => {
   const f = await filtroPessoa(req);
   const kind = req.query.tipo || '';
 
-  let sql = 'SELECT * FROM publications WHERE 1=1';
+  let sql = `SELECT * FROM publications WHERE ${EQUIPE}`;
   const args = [];
   if (f.id) { sql += ' AND person_id = ?'; args.push(f.id); }
   if (kind) { sql += ' AND kind = ?'; args.push(kind); }
@@ -533,7 +541,7 @@ router.get('/publicacoes', async (req, res) => {
     filtro: f,
     // obras com capa fotografada: viram destaque no topo da página
     capas: await q.all(
-      `SELECT * FROM publications WHERE image <> ''
+      `SELECT * FROM publications WHERE image <> '' AND ${EQUIPE}
         ${f.id ? 'AND person_id = ?' : ''} ORDER BY year DESC`,
       ...(f.id ? [f.id] : []),
     ),
@@ -541,7 +549,7 @@ router.get('/publicacoes', async (req, res) => {
     total: rows.length,
     kind,
     kinds: await q.all(
-      `SELECT kind, COUNT(*) AS n FROM publications ${f.id ? 'WHERE person_id = ?' : ''}
+      `SELECT kind, COUNT(*) AS n FROM publications WHERE ${EQUIPE} ${f.id ? 'AND person_id = ?' : ''}
        GROUP BY kind ORDER BY n DESC`,
       ...(f.id ? [f.id] : []),
     ),
