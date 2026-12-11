@@ -27,15 +27,15 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/blog">Ler o blog</a>
-        <a class="btn btn-ghost" href="#equipe">Conheça nossa equipe</a>
+        <a class="btn btn-ghost" href="#equipe">Quem somos</a>
       </div>
     </div>
     <figure class="hero-figura">
-      <img src="/img/equipe/ilustracao-1080.webp"
-           srcset="/img/equipe/ilustracao-640.webp 640w, /img/equipe/ilustracao-1080.webp 1080w"
+      <img src="/img/equipe/quem-somos-cris-pedro-1080.webp"
+           srcset="/img/equipe/quem-somos-cris-pedro-640.webp 640w, /img/equipe/quem-somos-cris-pedro-1080.webp 1080w"
            sizes="(max-width: 900px) min(440px, 92vw), 470px"
-           width="1080" height="1079" fetchpriority="high" decoding="async"
-           alt="Ilustração da equipe do Sob a Luz da Ciência: três integrantes com lanternas acesas numa caverna e, atrás, Pedro com uma câmera.">
+           width="1080" height="1190" fetchpriority="high" decoding="async"
+           alt="Arte Quem Somos do Sob a Luz da Ciência com Cristina (Maria Cristina dos-Santos Sobreira de Sampaio) e Pedro dos Santos Nascimento.">
     </figure>
   </div>
 </section>
@@ -70,15 +70,12 @@
 
 <%
   const porSlug = Object.fromEntries(pessoas.map(p => [p.slug, p]));
+  // texto "Quem somos" da Maria Cristina (11/12/2026), sem reescrita
   const equipe = [
     { slug: 'maria-cristina-dos-santos', nome: 'Maria Cristina dos Santos Sobreira de Sampaio', apelido: 'Cris', iniciais: 'MC', cor: '#14532d',
-      bio: 'Bióloga e Professora Titular aposentada da Universidade Federal do Amazonas (UFAM), onde atuou no ensino, na pesquisa e na extensão em Imunologia básica e aplicada. Idealizou junto com outros docentes e foi coordenadora do Programa de Pós-Graduação em Imunologia Básica e Aplicada da UFAM. Na Extensão elaborou vários projetos como Levantamento de Acidentes Ofídios no interior do Amazonas, Implantação da Coleta Seletiva de Resíduos Sólidos e o MEDensina. Ao longo de sua trajetória na Pesquisa dedicou-se ao estudo de animais peçonhentos, especialmente serpentes, de suas peçonhas e dos antivenenos e espécies vegetais usados no tratamento dos acidentes. No projeto, compartilha essa experiência em textos e carrosséis sobre Imunologia e animais peçonhentos.' },
-    { slug: 'sonia-bonduki', nome: 'Sonia Bonduki', apelido: 'Soninha', iniciais: 'SB', cor: '#0f766e',
-      bio: 'Bióloga e educadora, trabalhou muitos anos na educação básica, com ênfase no ensino de Ciências. Publicou vários livros voltados ao ensino de Ciências. Sua experiência em sala de aula ajuda a equipe a apresentar conceitos científicos com exemplos do cotidiano e a pensar em como explicá-los a leitores de diferentes idades.' },
-    { slug: 'denise-miras', nome: 'Denise do Carmo Mirás', iniciais: 'DM', cor: '#9a3412',
-      bio: 'Jornalista freelancer, trabalhou durante muitos anos no Jornal da Tarde, onde adquiriu ampla experiência na cobertura esportiva. Nos últimos anos, tem produzido matérias sobre ciência e outros temas. No projeto, é responsável pelas reportagens e entrevistas com pesquisadores, que ajudam a mostrar como as pesquisas são feitas e quais perguntas ainda estão em aberto.' },
+      bio: 'Bióloga, mestre em Bioquímica e Imunologia pela Universidade Federal de Minas Gerais (UFMG) e doutora em Imunologia pela Universidade de São Paulo (USP). Sua formação inclui estágios de pós-doutorado no Instituto Clodomiro Picado, na Costa Rica, e no Instituto Butantan. Professora titular aposentada da Universidade Federal do Amazonas (UFAM), dedicou 30 anos ao ensino de Imunologia, à pesquisa científica, à formação de pesquisadores e ao desenvolvimento de projetos de extensão universitária. Sua experiência científica abrange principalmente as áreas de Imunologia, Toxinologia e Psiconeuroimunologia. No projeto, é responsável pela concepção dos conteúdos, fundamentação bibliográfica, atualização do conhecimento e revisão científica.' },
     { nome: 'Pedro dos Santos Nascimento', iniciais: 'PN', cor: '#1b2a41',
-      bio: 'Apoia a produção de conteúdo para as redes sociais. Ajuda a equipe a adaptar os textos e as ideias do projeto aos formatos e à linguagem de cada plataforma.' },
+      bio: 'Profissional com experiência em comunicação digital, redes sociais, desenvolvimento de páginas e apresentação visual de conteúdos. Sua participação no projeto está voltada à estruturação do ambiente digital, à organização visual dos conteúdos e às estratégias de divulgação científica nas diferentes plataformas de comunicação.' },
   ];
 %>
 <section class="section" id="equipe">
@@ -86,14 +83,9 @@
     <div class="equipe-intro" style="grid-template-columns:minmax(0,1fr);max-width:68ch">
       <div>
         <p class="eyebrow">Quem faz</p>
-        <h2>Conheça nossa equipe</h2>
+        <h2>Quem somos</h2>
         <p>
-          O Sob a Luz da Ciência nasceu de uma amizade que começou no berçário. Cris e Soninha
-          nasceram na mesma maternidade, com três dias de diferença, e anos depois estudaram
-          Biologia juntas. Depois de seguirem caminhos diferentes na educação, as duas
-          encontraram no projeto uma forma de continuar ensinando e de conversar sobre ciência
-          com pessoas de todas as idades. Denise e Pedro se juntaram à equipe, trazendo a
-          experiência do jornalismo e a linguagem das redes sociais.
+          O Sob a Luz da Ciência é um projeto de divulgação científica que reúne experiência acadêmica e conhecimento em comunicação digital, com o propósito de tornar a ciência acessível à sociedade.
         </p>
       </div>
     </div>

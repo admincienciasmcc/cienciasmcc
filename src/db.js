@@ -546,13 +546,13 @@ async function searchPosts(termo, limite = 200) {
 
 const DEFAULT_SETTINGS = {
   site_title: 'Sob a luz da ciência',
-  site_tagline: 'Maria Cristina dos Santos Sobreira de Sampaio e Sonia Bonduki',
+  site_tagline: 'Maria Cristina dos Santos Sobreira de Sampaio e Pedro dos Santos Nascimento',
   site_description:
-    'Sob a luz da ciência é um projeto de divulgação científica de '
-    + 'Maria Cristina dos Santos Sobreira de Sampaio e Sonia Bonduki, duas biólogas. '
+    'Sob a luz da ciência é um projeto de divulgação científica que reúne experiência acadêmica '
+    + 'e comunicação digital, com o propósito de tornar a ciência acessível à sociedade. '
     + 'Imunologia, animais peçonhentos, Amazônia e ensino de Ciências.',
-  owner_name: 'Maria Cristina dos Santos Sobreira de Sampaio e Sonia Bonduki',
-  owner_short: 'Maria Cristina dos Santos Sobreira de Sampaio e Sonia Bonduki',
+  owner_name: 'Maria Cristina dos Santos Sobreira de Sampaio e Pedro dos Santos Nascimento',
+  owner_short: 'Maria Cristina dos Santos Sobreira de Sampaio',
   owner_role: 'Professora Titular (aposentada) — Instituto de Ciências Biológicas / UFAM',
   contact_email: '',
   lattes_url: 'http://lattes.cnpq.br/4923902785529755',
