@@ -624,7 +624,8 @@ a.chip-plain:hover { background: color-mix(in srgb, var(--forest) 12%, transpare
 .post-author-link:hover { color: var(--forest); }
 
 .post-cover { margin: 0 0 3rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
-.post-cover img { width: 100%; max-height: 540px; object-fit: cover; }
+/* Capa inteira, sem corte: artes quadradas ou em pé aparecem completas, centralizadas. */
+.post-cover img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; background: var(--paper-2); }
 .post-cover figcaption,
 .post-gallery figcaption { padding: .7rem 1rem; font-size: .78rem; color: var(--ink-3); background: var(--card); }
 
