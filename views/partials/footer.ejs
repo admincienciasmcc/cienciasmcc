@@ -10,6 +10,9 @@
           <% pessoas.forEach((p, i) => { %><a href="/sobre/<%= p.slug %>"
              style="display:inline"><%= p.short_name %></a><%= i < pessoas.length - 2 ? ', ' : (i === pessoas.length - 2 ? ' e ' : '.') %><% }) %>
         </p>
+        <h4 style="margin-top:1.5rem">Siga o projeto</h4>
+        <a href="https://www.instagram.com/sobaluzdaciencia/" rel="noopener" target="_blank">Instagram @sobaluzdaciencia</a>
+        <a href="https://www.youtube.com/@sobaluzdaciencia" rel="noopener" target="_blank">YouTube @sobaluzdaciencia</a>
         <h4 style="margin-top:1.5rem">Receber novos posts</h4>
         <form class="newsletter" method="post" action="/inscrever">
           <input type="email" name="email" placeholder="seu@email.com" aria-label="Seu e-mail" required>
