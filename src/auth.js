@@ -78,6 +78,11 @@ async function attachUser(req, res, next) {
 
 function requireAuth(req, res, next) {
   if (!req.user) {
+    // O link da bio do Instagram ainda aponta para /admin: visitante sem login
+    // que cai na raiz do painel vai para a página inicial. Login: /admin/entrar.
+    if (req.method === 'GET' && (req.baseUrl + req.path).replace(/\/+$/, '') === '/admin') {
+      return res.redirect('/');
+    }
     const next_ = encodeURIComponent(req.originalUrl);
     return res.redirect(`/admin/entrar?next=${next_}`);
   }
